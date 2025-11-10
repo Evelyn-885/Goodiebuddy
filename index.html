@@ -1,0 +1,123 @@
+import React from 'react';
+import { Shield, Heart, Phone, Book, Users, AlertCircle } from 'lucide-react';
+
+export default function AntiDrugLinktree() {
+  const links = [
+    {
+      title: "Bahaya Narkoba",
+      description: "Pelajari dampak dan risiko narkoba",
+      icon: <AlertCircle className="w-6 h-6" />,
+      url: "https://bnn.go.id/bahaya-narkoba/",
+      color: "from-red-500 to-red-600"
+    },
+    {
+      title: "Lapor Narkoba - BNN",
+      description: "Laporkan kasus penyalahgunaan narkoba",
+      icon: <Phone className="w-6 h-6" />,
+      url: "https://bnn.go.id/kontak-bnn/",
+      color: "from-blue-500 to-blue-600"
+    },
+    {
+      title: "Rehabilitasi Narkoba",
+      description: "Informasi pusat rehabilitasi",
+      icon: <Heart className="w-6 h-6" />,
+      url: "https://bnn.go.id/rehabilitasi/",
+      color: "from-green-500 to-green-600"
+    },
+    {
+      title: "Edukasi & Pencegahan",
+      description: "Materi edukasi pencegahan narkoba",
+      icon: <Book className="w-6 h-6" />,
+      url: "https://bnn.go.id/pencegahan/",
+      color: "from-purple-500 to-purple-600"
+    },
+    {
+      title: "Komunitas Peduli",
+      description: "Bergabung dengan gerakan anti narkoba",
+      icon: <Users className="w-6 h-6" />,
+      url: "https://bnn.go.id/",
+      color: "from-orange-500 to-orange-600"
+    },
+    {
+      title: "Hotline BNN: 184",
+      description: "Konsultasi gratis 24/7",
+      icon: <Shield className="w-6 h-6" />,
+      url: "tel:184",
+      color: "from-teal-500 to-teal-600"
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 p-6">
+      <div className="max-w-2xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-8 animate-fade-in">
+          <div className="mb-4 flex justify-center">
+            <div className="bg-gradient-to-br from-red-500 to-blue-600 p-4 rounded-full shadow-2xl">
+              <Shield className="w-16 h-16 text-white" />
+            </div>
+          </div>
+          <h1 className="text-4xl font-bold text-white mb-2">
+            Say No To Drugs
+          </h1>
+          <p className="text-blue-200 text-lg">
+            Bersama Wujudkan Indonesia Bebas Narkoba
+          </p>
+          <div className="mt-4 inline-block bg-red-600 text-white px-6 py-2 rounded-full text-sm font-semibold">
+            #BeraniBersih #IndonesiaBergerak
+          </div>
+        </div>
+
+        {/* Links */}
+        <div className="space-y-4">
+          {links.map((link, index) => (
+            <a
+              key={index}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block group"
+              style={{ animationDelay: `${index * 100}ms` }}
+            >
+              <div className={`bg-gradient-to-r ${link.color} p-1 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-105`}>
+                <div className="bg-slate-800/90 rounded-xl p-5 flex items-center space-x-4">
+                  <div className="flex-shrink-0 text-white">
+                    {link.icon}
+                  </div>
+                  <div className="flex-grow">
+                    <h3 className="text-white font-bold text-lg group-hover:text-blue-200 transition-colors">
+                      {link.title}
+                    </h3>
+                    <p className="text-blue-100 text-sm">
+                      {link.description}
+                    </p>
+                  </div>
+                  <div className="text-white opacity-50 group-hover:opacity-100 group-hover:translate-x-1 transition-all">
+                    →
+                  </div>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        {/* Footer */}
+        <div className="mt-8 text-center">
+          <div className="bg-slate-800/50 rounded-xl p-6 border border-blue-500/30">
+            <p className="text-blue-200 font-semibold mb-2">
+              Ingat! Narkoba Menghancurkan Masa Depan
+            </p>
+            <p className="text-blue-300 text-sm">
+              Lindungi diri, keluarga, dan generasi mendatang dari bahaya narkoba
+            </p>
+          </div>
+        </div>
+
+        {/* Social Footer */}
+        <div className="mt-6 text-center text-blue-300 text-sm">
+          <p>© 2025 Kampanye Anti Narkoba</p>
+        </div>
+      </div>
+    </div>
+  );
+}
